@@ -118,7 +118,7 @@ export const more = [
   { title: 'Five payment gateways, one checkout', where: 'NxtJob.ai', line: 'Razorpay, PhonePe, Paytm, Cashfree and Stripe behind a single payment layer, with invoices and access handled automatically.' },
   { title: 'A booking engine for a sales team', where: 'NxtJob.ai', line: 'Assigns each call to whichever rep is free. Working out open slots became 70% faster.' },
   { title: 'Resumes in days, not a month', where: 'NxtJob.ai', line: 'An AI pipeline that tailors a resume to a job. It took the process from about 30 days to under a week.' },
-  { title: 'Google Calendar client', where: 'Open source', line: 'A small TypeScript library that handles sign-in, token refresh and events. Around 100 downloads a week on npm.' },
+  { title: 'Google Calendar client', where: 'Open source', line: 'A small TypeScript library that handles sign-in, token refresh and events. More than 1,000 downloads on npm.' },
   { title: 'Narad and Postly', where: 'My own products', line: 'Two Chrome extensions I am building for myself: a WhatsApp outreach CRM and a LinkedIn writing assistant.' },
 ] as const;
 
