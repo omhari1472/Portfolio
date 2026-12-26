@@ -1,60 +1,57 @@
-import ClientProviders from '@/components/ui/ClientProviders';
-import type { Metadata } from 'next';
-import { Bebas_Neue, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
+import { me } from '@/lib/content';
 import './globals.css';
 
-const bebasNeue = Bebas_Neue({
-  weight: '400',
-  subsets: ['latin'],
-  variable: '--font-display',
-  display: 'swap',
-  preload: true,
-});
+const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-  preload: true,
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-  preload: false,
-});
+const title = 'Hari Om, Backend Engineer';
+const description =
+  'Backend engineer who builds and runs production SaaS. 496 merged pull requests in 10 months across TypeScript, Go and PostgreSQL. Infrastructure, security and LLM agents.';
 
 export const metadata: Metadata = {
-  title: 'Hari Om — AI Systems Engineer · Distributed Infrastructure',
-  description:
-    'Portfolio of Hari Om. Building a 100k+/day email dispatch engine and AI orchestration agent for a London startup. Open to senior backend and AI engineering roles at US/UK startups.',
-  keywords: ['Hari Om', 'AI Systems Engineer', 'Distributed Infrastructure', 'NestJS', 'Redis', 'BullMQ', 'IMAP', 'LLM', 'Agent Orchestration'],
-  authors: [{ name: 'Hari Om' }],
-  icons: {
-    icon: '/images/avatar-circular.png',
-    apple: '/images/avatar-circular.png',
-  },
-  openGraph: {
-    title: 'Hari Om — AI Systems Engineer',
-    description: 'Building distributed infrastructure and AI agents at production scale.',
-    type: 'website',
-    locale: 'en_US',
-    images: ['/images/avatar-circular.png'],
-  },
+  metadataBase: new URL(me.site),
+  title,
+  description,
+  authors: [{ name: me.name }],
+  alternates: { canonical: '/' },
+  openGraph: { title, description, type: 'website', locale: 'en_US', url: '/' },
+  twitter: { card: 'summary_large_image', title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0b0c0a' },
+    { media: '(prefers-color-scheme: light)', color: '#f4f2ea' },
+  ],
+};
+
+// Runs before first paint so a saved theme never flashes the wrong colours.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: me.name,
+  jobTitle: me.role,
+  url: me.site,
+  email: `mailto:${me.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
+  sameAs: [me.github, me.linkedin],
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="dark">
-      <body className={`${bebasNeue.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased bg-background text-foreground`}>
-        <ClientProviders>
-          {children}
-        </ClientProviders>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
+      </head>
+      <body>
+        <a className="skip" href="#main">Skip to content</a>
+        {children}
       </body>
     </html>
   );
