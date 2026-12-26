@@ -1,15 +1,14 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google';
+import { Hanken_Grotesk, Unbounded } from 'next/font/google';
 import { me } from '@/lib/content';
 import './globals.css';
 
-const display = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
-const sans = Geist({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
-const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono', display: 'swap', preload: false });
+const display = Unbounded({ subsets: ['latin'], variable: '--font-display', display: 'swap', weight: ['500', '700', '800'] });
+const sans = Hanken_Grotesk({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
 
 const title = 'Hari Om, Backend Engineer';
 const description =
-  'Backend engineer who builds and runs production SaaS. 496 merged pull requests in 10 months across TypeScript, Go and PostgreSQL. Infrastructure, security and LLM agents.';
+  'Backend engineer who builds the part of a product customers never see, then keeps it running. APIs, queues, PostgreSQL, infrastructure and security.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(me.site),
@@ -21,12 +20,7 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title, description },
 };
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b0c0a' },
-    { media: '(prefers-color-scheme: light)', color: '#f4f2ea' },
-  ],
-};
+export const viewport: Viewport = { themeColor: '#1d3bea' };
 
 // Runs before first paint so a saved theme never flashes the wrong colours.
 const themeScript = `try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}`;
@@ -44,7 +38,7 @@ const person = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
