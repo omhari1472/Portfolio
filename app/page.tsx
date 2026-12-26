@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import CaseStory from '@/components/CaseStory';
 import CopyEmail from '@/components/CopyEmail';
 import SystemDiagram from '@/components/SystemDiagram';
 import ThemeToggle from '@/components/ThemeToggle';
@@ -48,9 +49,15 @@ export default function Home() {
           <div className="about">
             <div className="about-main">
               <h2>The short version</h2>
-              {story.map((p, i) => (
-                <p className={i === 0 ? 'lead' : undefined} key={p.slice(0, 24)}>{p}</p>
-              ))}
+              <ol className="journey">
+                {story.map((c) => (
+                  <li key={c.year}>
+                    <span className="year">{c.year}</span>
+                    <h3>{c.title}</h3>
+                    <p>{c.body}</p>
+                  </li>
+                ))}
+              </ol>
             </div>
             <aside className="about-side">
               <Image className="portrait" src="/images/avatar.jpg" alt="Hari Om" width={432} height={592} sizes="(max-width: 900px) 50vw, 300px" />
@@ -83,40 +90,7 @@ export default function Home() {
               <p>Each one is running in production today. I have kept them short: the problem, the approach, the part that was actually hard, and what changed.</p>
             </div>
 
-            {cases.map((c) => (
-              <article className="case" key={c.id} id={c.id}>
-                <header className="case-head">
-                  <div>
-                    <p className="where"><span className="pin" aria-hidden="true" />{WHERE[c.id]}</p>
-                    <h3>{c.title}</h3>
-                  </div>
-                  <p className="result">
-                    <strong>{c.result.value}</strong>
-                    <span>{c.result.label}</span>
-                  </p>
-                </header>
-                <div className="case-cols">
-                  <div>
-                    <h4>The problem</h4>
-                    <p>{c.problem}</p>
-                  </div>
-                  <div>
-                    <h4>What I did</h4>
-                    <p>{c.approach}</p>
-                  </div>
-                  <div className="hard">
-                    <h4>The hard part</h4>
-                    <p>{c.hard}</p>
-                  </div>
-                </div>
-                <footer className="case-foot">
-                  <ul className="changed" aria-label="What changed">
-                    {c.outcome.map((o) => <li key={o}>{o}</li>)}
-                  </ul>
-                  <p className="tools"><span className="sr">Built with </span>{c.stack.join(', ')}</p>
-                </footer>
-              </article>
-            ))}
+            {cases.map((c) => <CaseStory key={c.id} study={c} where={WHERE[c.id]} />)}
 
             <h3 className="also-h">Also built</h3>
             <ul className="also">
@@ -155,7 +129,10 @@ export default function Home() {
                 <p className="when">{x.period}<span>{x.place}</span></p>
                 <div>
                   <h3>{x.role}, {x.company}</h3>
-                  <p>{x.line}</p>
+                  <ul className="points">
+                    {x.points.map((p) => <li key={p.slice(0, 40)}>{p}</li>)}
+                  </ul>
+                  <p className="job-tags">{x.tags.join(', ')}</p>
                 </div>
               </li>
             ))}

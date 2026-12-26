@@ -37,9 +37,9 @@ export const outcomes = [
 ] as const;
 
 export const story = [
-  'I started as an intern in 2024, writing the backend for a sales CRM: bookings, calendars, calls. It taught me the thing I still care about most, which is that software is only finished when someone else can rely on it.',
-  'A year later I was shipping Chrome extensions to a few thousand people and wiring five payment gateways into one checkout. Real users are honest. If something is slow or wrong, you hear about it the same day.',
-  'Today I own the backend and infrastructure of an AI outreach platform. I led it from the first commit to a public launch, and I am the person who gets the alert when it misbehaves. I like that. Being on the hook for a system is what makes you build it properly.',
+  { year: '2024', title: 'An intern with a CRM to build', body: 'I started by writing the backend for a sales CRM: bookings, calendars, calls. It taught me the thing I still care about most, which is that software is only finished when someone else can rely on it.' },
+  { year: '2025', title: 'Real users, same-day feedback', body: 'A year later I was shipping Chrome extensions to a few thousand people and wiring five payment gateways into one checkout. Real users are honest. If something is slow or wrong, you hear about it the same day.' },
+  { year: '2026', title: 'The one who gets the alert', body: 'Today I own the backend and infrastructure of an AI outreach platform. I led it from the first commit to a public launch, and I am the person who gets paged when it misbehaves. I like that. Being on the hook for a system is what makes you build it properly.' },
 ] as const;
 
 export interface CaseStudy {
@@ -52,6 +52,8 @@ export interface CaseStudy {
   hard: string;
   outcome: string[];
   stack: string[];
+  /** One line under the animation for each of the three steps. */
+  captions: [string, string, string];
 }
 
 export const cases: CaseStudy[] = [
@@ -68,6 +70,7 @@ export const cases: CaseStudy[] = [
       'Isolation you cannot prove is not isolation. I rewrote the test suite to run every case as a specific tenant, and that is what caught an API key that could be read across tenants before any customer was on it.',
     outcome: ['Load-tested with more than 1,000 tenants', 'New clients live in 2 to 3 minutes', 'One deployment to run instead of one per client'],
     stack: ['PostgreSQL row-level security', 'TypeScript', 'Go gateway', 'Docker'],
+    captions: ['Six clients meant six separate engines.', 'One engine. The database keeps every client apart.', 'A test tried to read across clients. Blocked.'],
   },
   {
     id: 'launch',
@@ -82,6 +85,7 @@ export const cases: CaseStudy[] = [
       'The failure nobody plans for is the quiet one: a campaign that starts and then sends nothing. I added a plain answer to “why is this stuck”, limits per customer, and an alert that fires when a launch goes silent, so we hear about it before the customer does.',
     outcome: ['Campaign setup went from hours to one click', 'AI replies 4.5 times cheaper per message', 'Billing tied to results, not seats'],
     stack: ['TypeScript', 'Bun', 'PostgreSQL', 'Stripe', 'LLM agents'],
+    captions: ['Day one: an empty repository.', 'Piece by piece, to a public launch.', 'A campaign goes quiet. We hear about it first.'],
   },
   {
     id: 'deliverability',
@@ -96,6 +100,7 @@ export const cases: CaseStudy[] = [
       'Email infrastructure punishes small mistakes. A redeploy must never send the same message twice, mail connections leak if you let them, and login tokens go stale without warning. Most of the work was making the system survive its own restarts.',
     outcome: ['A 173-domain audit traced the problem to 78 domains', 'Placement checked daily on live campaigns', 'Warm-up runs unattended'],
     stack: ['NestJS', 'BullMQ', 'Redis', 'IMAP and SMTP', 'OAuth 2.0'],
+    captions: ['Good emails, landing in spam.', '173 sending domains, each one tested.', '78 of them were burnt.'],
   },
   {
     id: 'security',
@@ -110,6 +115,7 @@ export const cases: CaseStudy[] = [
       'Changing how login works on a live product. I moved sessions to cookies that scripts cannot read, with protection against forged requests and the ability to revoke a session, in phases, so nobody was logged out mid-task.',
     outcome: ['25 fixes merged in four days', 'No server reachable from the public internet', 'Bot protection and limits on signup'],
     stack: ['Session security', 'Cloudflare WAF', 'Tailscale', 'Turnstile'],
+    captions: ['Open signup: anyone can knock.', 'The servers move behind a private network.', 'Sessions that cannot be stolen, and can be revoked.'],
   },
 ];
 
@@ -130,9 +136,45 @@ export const principles = [
 ] as const;
 
 export const experience = [
-  { company: 'Outengine', role: 'Backend Engineer', period: '2026 to now', place: 'Remote, UK', line: 'Lead the backend of a self-serve outreach product and run its production infrastructure and security.' },
-  { company: 'NxtJob.ai', role: 'Software Development Engineer', period: '2025', place: 'Bengaluru', line: 'Built AI replies for a LinkedIn extension used by 500+ people a day, and a payments platform over five gateways.' },
-  { company: 'NxtJob.ai', role: 'Engineering Intern', period: '2024 to 2025', place: 'Bengaluru', line: 'Wrote the CRM backend, a booking engine and an email automation system that halved redundant email.' },
+  {
+    company: 'Outengine',
+    role: 'Backend Engineer',
+    period: 'Feb 2026 to now',
+    place: 'London, remote',
+    tags: ['TypeScript', 'Bun', 'NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Go', 'SvelteKit'],
+    points: [
+      'Led backend development of a self-serve, pay-per-result outreach product from first build to public launch in October 2026, coordinating two engineers and reporting to the founder.',
+      'Built a distributed email dispatch and warm-up engine on a five-queue Redis and BullMQ pipeline, with IMAP connection pooling, token lifecycle management, bounce detection and per-mailbox deliverability scoring. A 173-domain audit traced spam placement to 78 burnt domains.',
+      'Converted the sending engine into a multi-tenant service with PostgreSQL row-level security on every table, load-tested at 1,000+ tenants, cutting client provisioning from 15 minutes to 2 or 3.',
+      'Built an AI orchestration agent that routes one customer prompt across four services (data sourcing, contact enrichment, inbox warm-up, sequence execution), replacing about two hours of manual campaign setup.',
+      'Own production infrastructure and security: Docker on Hetzner, GitHub Actions CI/CD, a Cloudflare WAF, and servers on a private Tailscale network. Led a hardening sweep that moved auth to httpOnly sessions with CSRF protection and revocation.',
+      'Shipped usage-based Stripe billing and an LLM reply agent that is 4.5 times cheaper per reply through prompt caching, plus Grafana Loki logging and Slack alerting across services.',
+    ],
+  },
+  {
+    company: 'NxtJob.ai',
+    role: 'Software Development Engineer',
+    period: 'Jun 2025 to Oct 2025',
+    place: 'Bengaluru',
+    tags: ['React', 'Next.js', 'Node.js', 'TypeScript', 'LLMs', 'RAG'],
+    points: [
+      'Developed an AI chat-reply system using LLMs and RAG for the LinkedIn Chrome extension, improving response reliability by 40% for 500+ daily active users.',
+      'Revamped the LinkedIn and WhatsApp Chrome extensions with chat categorisation and scheduling, increasing engagement by 30% across 2,000+ users.',
+      'Engineered a multi-gateway payments platform (PhonePe, Paytm, Razorpay, Cashfree, Stripe) with automated invoicing and access control, improving operational efficiency by 25%.',
+    ],
+  },
+  {
+    company: 'NxtJob.ai',
+    role: 'Software Development Engineer Intern',
+    period: 'Sep 2024 to May 2025',
+    place: 'Bengaluru',
+    tags: ['Node.js', 'MySQL', 'Drizzle ORM', 'AWS SES', 'Cloudflare Workers'],
+    points: [
+      'Built Omega, an LLM and RAG pipeline for job-specific resume generation that cut creation time from 30 days to 3 to 5 days for 500+ users; owned it from concept to production.',
+      'Built a role-based ERP and CRM backend handling 10,000+ records a month, with Google Calendar sync under 200 ms and an AWS SES automation engine that halved redundant email.',
+      'Built a booking engine that assigns sales reps by availability, cutting slot-computation latency by 70%.',
+    ],
+  },
 ] as const;
 
 export const stack = [
